@@ -1,0 +1,22 @@
+﻿using BusinessLogicLayer.DTOs.ChatBotDTOs;
+using BusinessLogicLayer.Interfaces;
+using Microsoft.AspNetCore.Mvc;
+
+[ApiController]
+[Route("api/[controller]")]
+public class ChatbotController : ControllerBase
+{
+    private readonly IChatbotService _chatbotService;
+
+    public ChatbotController(IChatbotService chatbotService)
+    {
+        _chatbotService = chatbotService;
+    }
+
+    [HttpPost("ask")]
+    public IActionResult Ask([FromBody] ChatRequestDto request)
+    {
+        var response = _chatbotService.GetResponse(request.Message);
+        return Ok(new ChatResponseDto { Response = response});
+    }
+}

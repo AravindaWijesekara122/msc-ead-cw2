@@ -1,0 +1,18 @@
+[
+  {
+    "ContainingType": "ReportsController",
+    "Method": "GetFullWeeklyReport",
+    "RelativePath": "api/reports/full-weekly-report",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "startDate",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

@@ -1,0 +1,51 @@
+﻿using BusinessLogicLayers;
+using DataAccessLayer.IRepository;
+using DataAccessLayer.Models;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace BusinessLogicLayer.Services
+{
+    public class SpecialRequestService : ISpecialRequestService
+    {
+        private readonly ISpecialRequestRepository _requestRepository;
+
+        public SpecialRequestService(ISpecialRequestRepository requestRepository)
+        {
+            _requestRepository = requestRepository;
+        }
+
+        public async Task<List<SpecialRequest>> GetAllRequestsAsync()
+        {
+            var requests = await _requestRepository.GetAllAsync();
+            return requests.ToList();
+        }
+
+        public async Task AddRequestAsync(SpecialRequest request)
+        {
+            await _requestRepository.AddAsync(request);
+        }
+
+        public async Task DeleteRequestAsync(int requestId)
+        {
+            await _requestRepository.DeleteAsync(requestId);
+        }
+
+        public async Task<SpecialRequest?> GetRequestByIdAsync(int requestId)
+        {
+            return await _requestRepository.GetAsync(requestId);
+        }
+
+        public async Task<List<SpecialRequest>> GetRequestsByBookingIdAsync(int bookingId)
+        {
+            var requests = await _requestRepository.GetByBookingIdAsync(bookingId);
+            return requests.ToList();
+        }
+
+        public async Task UpdateRequestAsync(SpecialRequest request)
+        {
+            await _requestRepository.UpdateAsync(request);
+        }
+    }
+}

@@ -1,0 +1,16 @@
+﻿using DataAccessLayer.Models;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+namespace BusinessLogicLayers
+{
+    public interface ISpecialRequestService
+    {
+        Task<List<SpecialRequest>> GetRequestsByBookingIdAsync(int bookingId);
+        Task<SpecialRequest?> GetRequestByIdAsync(int requestId);
+        Task AddRequestAsync(SpecialRequest request);
+        Task DeleteRequestAsync(int requestId);
+        Task UpdateRequestAsync(SpecialRequest request);
+        Task<List<SpecialRequest>> GetAllRequestsAsync();
+    }
+}

@@ -1,0 +1,15 @@
+.bookings-container h2 {
+  font-weight: 600;
+}
+
+.table th,
+.table td {
+  vertical-align: middle;
+}
+
+.chat-container {
+  border: 1px solid #ccc;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+}

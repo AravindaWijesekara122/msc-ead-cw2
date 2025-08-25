@@ -1,0 +1,41 @@
+﻿using BusinessLogicLayer.Interfaces;
+using DataAccessLayer.IRepository;
+using DataAccessLayer.Models;
+
+namespace BusinessLogicLayer.Services
+{
+    public class BookingService : IBookingService
+    {
+        private readonly IBookingRepository _bookingRepository;
+
+        public BookingService(IBookingRepository bookingRepository)
+        {
+            _bookingRepository = bookingRepository;
+        }
+
+        public List<Booking> GetAllBookings()
+        {
+            return _bookingRepository.GetAll().ToList();
+        }
+
+        public Booking? GetBookingById(int id)
+        {
+            return _bookingRepository.Get(id);
+        }
+
+        public void AddBooking(Booking booking)
+        {
+            _bookingRepository.Add(booking);
+        }
+
+        public void UpdateBooking(Booking booking)
+        {
+            _bookingRepository.Update(booking);
+        }
+
+        public void DeleteBooking(int id)
+        {
+            _bookingRepository.Delete(id);
+        }
+    }
+}

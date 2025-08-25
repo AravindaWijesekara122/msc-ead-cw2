@@ -1,0 +1,62 @@
+{
+  "Routes": [
+    {
+      "DownstreamPathTemplate": "/api/{everything}",
+      "DownstreamScheme": "https",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "bookingmanagementservice-d2d3evczbmesdkbf.canadacentral-01.azurewebsites.net"
+        }
+      ],
+      "UpstreamPathTemplate": "/booking/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/{everything}",
+      "DownstreamScheme": "https",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "bookingmanagementservice-d2d3evczbmesdkbf.canadacentral-01.azurewebsites.net"
+        }
+      ],
+      "UpstreamPathTemplate": "/room/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/{everything}",
+      "DownstreamScheme": "https",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "bookingmanagementservice-d2d3evczbmesdkbf.canadacentral-01.azurewebsites.net"
+        }
+      ],
+      "UpstreamPathTemplate": "/specialrequest/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/reports/full-weekly-report",
+      "DownstreamScheme": "https",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "reportservice-b0akfwg7gpgrgghk.canadacentral-01.azurewebsites.net"
+        }
+      ],
+      "UpstreamPathTemplate": "/reports/full-weekly-report",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Chatbot/ask",
+      "DownstreamScheme": "https",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "chatbotservice-dgb2f0f3anfvdsau.canadacentral-01.azurewebsites.net"
+        }
+      ],
+      "UpstreamPathTemplate": "/chatbot/ask",
+      "UpstreamHttpMethod": [ "POST" ]
+    }
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "https://hbmtoolapi-hvhjbsa3bndkhebq.centralus-01.azurewebsites.net"
+  }
+}

@@ -1,0 +1,36 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  margin: 0;
+}
+
+.app-header {
+  background-color: #007bff;
+  color: white;
+}
+
+.app-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.app-header nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.app-header nav a.active,
+.app-header nav a:hover {
+  text-decoration: underline;
+}
+
+.app-main {
+  min-height: 80vh;
+}
+
+.app-footer {
+  background-color: #f1f1f1;
+  font-size: 0.9rem;
+}

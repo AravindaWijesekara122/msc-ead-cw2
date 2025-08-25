@@ -1,0 +1,23 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "BookingManagementService\\PresentationLayer\\PresentationLayer.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ChatBotService\\PresentationLayer\\PresentationLayer.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ReportingService\\PresentationLayer\\PresentationLayer.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "APIGateway\\APIGateway\\APIGateway.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

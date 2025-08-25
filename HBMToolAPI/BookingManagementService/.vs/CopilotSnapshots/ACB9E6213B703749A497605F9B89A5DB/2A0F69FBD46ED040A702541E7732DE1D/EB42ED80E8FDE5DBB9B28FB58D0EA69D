@@ -1,0 +1,55 @@
+﻿using BusinessLogicLayer.Interfaces;
+using DataAccessLayer.Models;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class BookingsController : ControllerBase
+    {
+        private readonly IBookingService _bookingService;
+
+        public BookingsController(IBookingService bookingService)
+        {
+            _bookingService = bookingService;
+        }
+
+        [HttpGet]
+        public IActionResult GetAll()
+        {
+            var bookings = _bookingService.GetAllBookings();
+            return Ok(bookings);
+        }
+
+        [HttpGet("{id}")]
+        public IActionResult GetById(int id)
+        {
+            var booking = _bookingService.GetBookingById(id);
+            return booking != null ? Ok(booking) : NotFound();
+        }
+
+        [HttpPost]
+        public IActionResult Create([FromBody] Booking booking)
+        {
+            _bookingService.AddBooking(booking);
+            return CreatedAtAction(nameof(GetById), new { id = booking.Id }, booking);
+        }
+
+        [HttpPut("{id}")]
+        public IActionResult Update(int id, [FromBody] Booking booking)
+        {
+            if (id != booking.Id) return BadRequest();
+            _bookingService.UpdateBooking(booking);
+            return Ok();
+        }
+
+        [HttpDelete("{id}")]
+        public IActionResult Delete(int id)
+        {
+            _bookingService.DeleteBooking(id);
+            return Ok();
+        }
+    }
+}
+

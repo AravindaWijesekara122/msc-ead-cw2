@@ -1,0 +1,52 @@
+﻿using DataAccessLayer.Database;
+using DataAccessLayer.IRepository;
+using DataAccessLayer.Models;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace DataAccessLayer.Repository
+{
+    public class RoomRepository : IRoomRepository
+    {
+        private readonly List<Room> _rooms = InMemoryDatabase.Instance.Rooms;
+
+        public async Task<Room> AddAsync(Room room)
+        {
+            _rooms.Add(room);
+            return await Task.FromResult(room);
+        }
+
+        public async Task<Room?> GetAsync(int id)
+        {
+            var room = _rooms.FirstOrDefault(r => r.Id == id);
+            return await Task.FromResult(room);
+        }
+
+        public async Task<IEnumerable<Room>> GetAllAsync()
+        {
+            return await Task.FromResult(_rooms);
+        }
+
+        public async Task<IEnumerable<Room>> GetByBookingIdAsync(int bookingId)
+        {
+            var result = _rooms.Where(r => r.BookingId == bookingId);
+            return await Task.FromResult(result);
+        }
+
+        public async Task UpdateAsync(Room room)
+        {
+            var index = _rooms.FindIndex(r => r.Id == room.Id);
+            if (index != -1) _rooms[index] = room;
+            await Task.CompletedTask;
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var room = _rooms.FirstOrDefault(r => r.Id == id);
+            if (room != null) _rooms.Remove(room);
+            await Task.CompletedTask;
+        }
+    }
+}
+

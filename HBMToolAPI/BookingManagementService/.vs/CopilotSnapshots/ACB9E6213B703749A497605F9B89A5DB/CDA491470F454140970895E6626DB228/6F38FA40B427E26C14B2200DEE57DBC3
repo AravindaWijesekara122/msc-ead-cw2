@@ -1,0 +1,46 @@
+﻿using BusinessLogicLayer.Interfaces;
+using DataAccessLayer.IRepository;
+using DataAccessLayer.Models;
+
+namespace BusinessLogicLayer.Services
+{
+    public class RoomService : IRoomService
+    {
+        private readonly IRoomRepository _roomRepository;
+
+        public RoomService(IRoomRepository roomRepository)
+        {
+            _roomRepository = roomRepository;
+        }
+
+        public Room AddRoom(Room room)
+        {
+            return _roomRepository.Add(room);
+        }
+
+        public Room? GetRoomById(int id)
+        {
+            return _roomRepository.Get(id);
+        }
+
+        public List<Room> GetAllRooms()
+        {
+            return _roomRepository.GetAll().ToList();
+        }
+
+        public List<Room> GetRoomsByBookingId(int bookingId)
+        {
+            return _roomRepository.GetByBookingId(bookingId).ToList();
+        }
+
+        public void UpdateRoom(Room room)
+        {
+            _roomRepository.Update(room);
+        }
+
+        public void DeleteRoom(int roomId)
+        {
+            _roomRepository.Delete(roomId);
+        }
+    }
+}

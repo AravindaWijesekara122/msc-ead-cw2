@@ -1,0 +1,99 @@
+<div class="container mt-5 p-4 shadow rounded bg-white create-booking-form">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0 text-primary">📝 Create New Booking</h2>
+    <button type="button" class="btn btn-secondary" (click)="navigateToBookings()">
+      <i class="fas fa-list me-2"></i>All Bookings
+    </button>
+  </div>
+
+  <form [formGroup]="bookingForm" (ngSubmit)="submitBooking()">
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">User Name</label>
+        <input 
+          formControlName="userName" 
+          class="form-control" 
+          placeholder="Enter user name"
+          [class.is-invalid]="bookingForm.get('userName')?.invalid && bookingForm.get('userName')?.touched" />
+        <div class="invalid-feedback" *ngIf="bookingForm.get('userName')?.invalid && bookingForm.get('userName')?.touched">
+          User name is required.
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">Room Type</label>
+        <select 
+          formControlName="roomType" 
+          class="form-select"
+          [class.is-invalid]="bookingForm.get('roomType')?.invalid && bookingForm.get('roomType')?.touched">
+          <option value="">Select Room Type</option>
+          <option *ngFor="let room of roomTypes" [value]="room.type">
+            {{ room.type }} - ${{ room.price }}/night ({{ room.capacity }} guest{{ room.capacity > 1 ? 's' : '' }})
+          </option>
+        </select>
+        <div class="invalid-feedback" *ngIf="bookingForm.get('roomType')?.invalid && bookingForm.get('roomType')?.touched">
+          Please select a room type.
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">Check-In Date</label>
+        <input 
+          formControlName="checkInDate" 
+          type="date" 
+          class="form-control"
+          [class.is-invalid]="bookingForm.get('checkInDate')?.invalid && bookingForm.get('checkInDate')?.touched" />
+        <div class="invalid-feedback" *ngIf="bookingForm.get('checkInDate')?.invalid && bookingForm.get('checkInDate')?.touched">
+          Check-in date is required.
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">Check-Out Date</label>
+        <input 
+          formControlName="checkOutDate" 
+          type="date" 
+          class="form-control"
+          [class.is-invalid]="bookingForm.get('checkOutDate')?.invalid && bookingForm.get('checkOutDate')?.touched" />
+        <div class="invalid-feedback" *ngIf="bookingForm.get('checkOutDate')?.invalid && bookingForm.get('checkOutDate')?.touched">
+          Check-out date is required.
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <div class="form-check">
+        <input 
+          formControlName="isRecurring" 
+          type="checkbox" 
+          class="form-check-input" 
+          id="isRecurring">
+        <label class="form-check-label fw-semibold" for="isRecurring">
+          Recurring Booking
+        </label>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Special Requests</label>
+      <textarea
+        formControlName="specialRequestDescription"
+        rows="4"
+        class="form-control"
+        placeholder="Any special requests (e.g. late check-in, baby crib, etc.)"
+      ></textarea>
+    </div>
+
+    <div class="text-end">
+      <button 
+        class="btn btn-primary px-4" 
+        type="submit" 
+        [disabled]="!bookingForm.valid || isSubmitting">
+        <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+        {{ isSubmitting ? 'Creating...' : '➕ Submit Booking' }}
+      </button>
+    </div>
+  </form>
+</div>

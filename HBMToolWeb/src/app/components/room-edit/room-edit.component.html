@@ -1,0 +1,149 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">
+      <i class="fas fa-bed me-2"></i>
+      <span *ngIf="isBookingSpecific">
+        Update Room for Booking #{{ bookingId }}
+      </span>
+      <span *ngIf="!isBookingSpecific">
+        {{ isEditMode ? 'Edit Room #' + roomId : 'Add New Room' }}
+      </span>
+    </h3>
+    <button class="btn btn-secondary" (click)="navigateToBookings()">
+      <i class="fas fa-list me-2"></i>All Bookings
+    </button>
+  </div>
+  
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">Room Details</h4>
+        </div>
+
+        <div class="card-body">
+          <form [formGroup]="roomForm" (ngSubmit)="onSubmit()">
+            
+            <!-- Room Type -->
+            <div class="mb-3">
+              <label for="roomType" class="form-label">
+                <strong>Room Type</strong> <span class="text-danger">*</span>
+              </label>
+              <select 
+                id="roomType" 
+                class="form-select" 
+                formControlName="roomType"
+                [class.is-invalid]="isFieldInvalid('roomType')">
+                <option value="">Select Room Type</option>
+                <option *ngFor="let room of roomTypes" [value]="room.type">
+                  {{ room.type }} - {{ room.capacity }} guest(s) - ${{ room.pricePerNight }}/night
+                </option>
+              </select>
+              <div class="invalid-feedback" *ngIf="isFieldInvalid('roomType')">
+                {{ getFieldError('roomType') }}
+              </div>
+              <div class="form-text">
+                <span *ngIf="isBookingSpecific">
+                  Choose a room type for this booking. Capacity and price will be set automatically.
+                </span>
+                <span *ngIf="!isBookingSpecific">
+                  Choose a room type. Capacity and price will be set automatically.
+                </span>
+              </div>
+            </div>
+
+            <!-- Capacity (Read-only) -->
+            <div class="mb-3">
+              <label for="capacity" class="form-label">
+                <strong>Capacity</strong> <span class="badge bg-info">Auto-set</span>
+              </label>
+              <input 
+                type="number" 
+                id="capacity" 
+                class="form-control" 
+                formControlName="capacity"
+                readonly>
+              <div class="form-text">Capacity is automatically set based on room type</div>
+            </div>
+
+            <!-- Price Per Night (Read-only) -->
+            <div class="mb-3">
+              <label for="pricePerNight" class="form-label">
+                <strong>Price Per Night</strong> <span class="badge bg-info">Auto-set</span>
+              </label>
+              <div class="input-group">
+                <span class="input-group-text">$</span>
+                <input 
+                  type="number" 
+                  id="pricePerNight" 
+                  class="form-control" 
+                  formControlName="pricePerNight"
+                  readonly>
+              </div>
+              <div class="form-text">Price is automatically set based on room type</div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="d-flex justify-content-between align-items-center">
+              <button type="button" class="btn btn-outline-secondary" (click)="goBack()" [disabled]="isLoading">
+                <i class="fas fa-arrow-left me-2"></i>
+                <span *ngIf="isBookingSpecific">Back to Booking</span>
+                <span *ngIf="!isBookingSpecific">Back to Rooms</span>
+              </button>
+              
+              <div>
+                <button type="button" class="btn btn-secondary me-2" (click)="goBack()" [disabled]="isLoading">
+                  Cancel
+                </button>
+                <button type="submit" class="btn btn-success" [disabled]="isLoading || !roomForm.get('roomType')?.value">
+                  <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+                  <i *ngIf="!isLoading" class="fas fa-save me-2"></i>
+                  <span *ngIf="isBookingSpecific">Update Booking Room</span>
+                  <span *ngIf="!isBookingSpecific">
+                    {{ isEditMode ? 'Update Room' : 'Create Room' }}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- Room Preview Card -->
+      <div class="card mt-3" *ngIf="roomForm.get('roomType')?.value">
+        <div class="card-header bg-success text-white">
+          <h6 class="mb-0"><i class="fas fa-eye me-2"></i>Room Preview</h6>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              <strong>Type:</strong> {{ roomForm.get('roomType')?.value }}
+            </div>
+            <div class="col-md-4">
+              <strong>Capacity:</strong> {{ roomForm.get('capacity')?.value }} guest(s)
+            </div>
+            <div class="col-md-4">
+              <strong>Price:</strong> {{ roomForm.get('pricePerNight')?.value | currency }}
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-12">
+              <small class="text-muted">
+                <i class="fas fa-info-circle me-1"></i>
+                <span *ngIf="isBookingSpecific">
+                  This booking will be updated with a {{ roomForm.get('roomType')?.value }} room for 
+                  {{ roomForm.get('capacity')?.value }} guest(s) at {{ roomForm.get('pricePerNight')?.value | currency }} per night.
+                </span>
+                <span *ngIf="!isBookingSpecific">
+                  This is a {{ roomForm.get('roomType')?.value }} room with capacity for 
+                  {{ roomForm.get('capacity')?.value }} guest(s) at {{ roomForm.get('pricePerNight')?.value | currency }} per night.
+                </span>
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

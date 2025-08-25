@@ -1,0 +1,59 @@
+<div class="container-fluid py-4 bookings-container">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Bookings</h2>
+    <div>
+      <button class="btn btn-success me-2" (click)="navigateToCreate()">New Booking</button>
+      <a routerLink="/report" class="btn btn-info me-2">Weekly Report</a>
+      <button class="btn btn-warning" (click)="showChat = !showChat">
+        {{ showChat ? 'Hide Chat Bot' : 'Show Chat Bot' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Bookings Table Column -->
+    <div [class]="showChat ? 'col-lg-8' : 'col-12'">
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle text-center">
+          <thead class="table-dark">
+            <tr>
+              <th>Booking ID</th>
+              <th>Check-In</th>
+              <th>Check-Out</th>
+              <th>Recurring</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody *ngIf="bookings.length; else noData">
+            <tr *ngFor="let booking of bookings">
+              <td>{{ booking.id }}</td>
+              <td>{{ booking.checkInDate | date: 'mediumDate' }}</td>
+              <td>{{ booking.checkOutDate | date: 'mediumDate' }}</td>
+              <td>
+                <span class="badge bg-success" *ngIf="booking.isRecurring">Yes</span>
+                <span class="badge bg-secondary" *ngIf="!booking.isRecurring">No</span>
+              </td>
+              <td>
+                <button class="btn btn-sm btn-outline-primary me-1" (click)="navigateToDetails(booking.id)">View</button>
+                <button class="btn btn-sm btn-outline-danger" (click)="deleteBooking(booking.id)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ng-template #noData>
+        <div class="alert alert-warning text-center">No bookings available.</div>
+      </ng-template>
+    </div>
+
+    <!-- Chatbot Column -->
+    <div class="col-lg-4" *ngIf="showChat">
+      <div class="chat-container position-sticky" style="top: 20px;">
+        <app-chatbot></app-chatbot>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,55 @@
+<div class="chat-container h-100">
+  <div class="card shadow h-100 d-flex flex-column">
+    <div class="card-header bg-primary text-white">
+      🤖 Chatbot
+    </div>
+
+    <div class="card-body chat-box flex-grow-1 overflow-auto" style="max-height: 400px;">
+      <div *ngIf="messages.length === 0" class="text-center text-muted">
+        <p>No messages yet. Start a conversation!</p>
+      </div>
+      
+      <div *ngFor="let msg of messages; let i = index" class="mb-2">
+        <div
+          [ngClass]="{
+            'text-end': msg.sender === 'user',
+            'text-start': msg.sender === 'bot'
+          }"
+        >
+          <div
+            class="d-inline-block p-2 rounded"
+            [ngClass]="{
+              'bg-primary text-white': msg.sender === 'user',
+              'bg-light text-dark': msg.sender === 'bot',
+              'bg-warning text-dark': msg.text === 'Typing...'
+            }"
+            style="max-width: 85%; word-wrap: break-word; font-size: 0.9rem;"
+          >
+            <strong *ngIf="msg.sender === 'user'">You:</strong>
+            <strong *ngIf="msg.sender === 'bot'">Bot:</strong>
+            <span *ngIf="msg.text === 'Typing...'">
+              <i class="spinner-border spinner-border-sm me-2" role="status"></i>
+            </span>
+            {{ msg.text }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer chat-input">
+      <div class="d-flex mb-2">
+        <input
+          type="text"
+          [(ngModel)]="currentMessage"
+          placeholder="Type a message..."
+          class="form-control form-control-sm me-2"
+          (keyup.enter)="sendMessage()"
+        />
+        <button class="btn btn-sm btn-outline-primary" (click)="sendMessage()">Send</button>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-sm btn-warning" (click)="clearChat()">Clear Chat</button>
+      </div>
+    </div>
+  </div>
+</div>

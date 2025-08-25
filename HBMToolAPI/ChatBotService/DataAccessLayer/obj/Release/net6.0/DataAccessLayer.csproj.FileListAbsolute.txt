@@ -1,0 +1,14 @@
+C:\Msc\EAD\CourseWork-02\HBMToolAPI\ChatBotService\DataAccessLayer\bin\Release\net6.0\DataAccessLayer.deps.json
+C:\Msc\EAD\CourseWork-02\HBMToolAPI\ChatBotService\DataAccessLayer\bin\Release\net6.0\DataAccessLayer.runtimeconfig.json
+C:\Msc\EAD\CourseWork-02\HBMToolAPI\ChatBotService\DataAccessLayer\bin\Release\net6.0\DataAccessLayer.dll
+C:\Msc\EAD\CourseWork-02\HBMToolAPI\ChatBotService\DataAccessLayer\bin\Release\net6.0\DataAccessLayer.pdb
+C:\Msc\EAD\CourseWork-02\HBMToolAPI\ChatBotService\DataAccessLayer\obj\Release\net6.0\DataAccessLayer.csproj.AssemblyReference.cache
+C:\Msc\EAD\CourseWork-02\HBMToolAPI\ChatBotService\DataAccessLayer\obj\Release\net6.0\DataAccessLayer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Msc\EAD\CourseWork-02\HBMToolAPI\ChatBotService\DataAccessLayer\obj\Release\net6.0\DataAccessLayer.AssemblyInfoInputs.cache
+C:\Msc\EAD\CourseWork-02\HBMToolAPI\ChatBotService\DataAccessLayer\obj\Release\net6.0\DataAccessLayer.AssemblyInfo.cs
+C:\Msc\EAD\CourseWork-02\HBMToolAPI\ChatBotService\DataAccessLayer\obj\Release\net6.0\DataAccessLayer.csproj.CoreCompileInputs.cache
+C:\Msc\EAD\CourseWork-02\HBMToolAPI\ChatBotService\DataAccessLayer\obj\Release\net6.0\DataAccessLayer.dll
+C:\Msc\EAD\CourseWork-02\HBMToolAPI\ChatBotService\DataAccessLayer\obj\Release\net6.0\refint\DataAccessLayer.dll
+C:\Msc\EAD\CourseWork-02\HBMToolAPI\ChatBotService\DataAccessLayer\obj\Release\net6.0\DataAccessLayer.pdb
+C:\Msc\EAD\CourseWork-02\HBMToolAPI\ChatBotService\DataAccessLayer\obj\Release\net6.0\DataAccessLayer.genruntimeconfig.cache
+C:\Msc\EAD\CourseWork-02\HBMToolAPI\ChatBotService\DataAccessLayer\obj\Release\net6.0\ref\DataAccessLayer.dll

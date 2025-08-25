@@ -1,0 +1,51 @@
+﻿using DataAccessLayer.Database;
+using DataAccessLayer.IRepository;
+using DataAccessLayer.Models;
+
+namespace DataAccessLayer.Repository
+{
+    public class BookingRepository : IBookingRepository
+    {
+        private readonly List<Booking> _bookings = InMemoryDatabase.Instance.Bookings;
+
+        public async Task<Booking> AddAsync(Booking booking)
+        {
+            _bookings.Add(booking);
+            return await Task.FromResult(booking);
+        }
+
+        public async Task<Booking?> GetAsync(int id)
+        {
+            var booking = _bookings.FirstOrDefault(b => b.Id == id);
+            return await Task.FromResult(booking);
+        }
+
+        public async Task<IEnumerable<Booking>> GetAllAsync()
+        {
+            return await Task.FromResult(_bookings);
+        }
+
+        public async Task UpdateAsync(Booking booking)
+        {
+            var index = _bookings.FindIndex(b => b.Id == booking.Id);
+            if (index != -1) _bookings[index] = booking;
+            await Task.CompletedTask;
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var booking = _bookings.FirstOrDefault(b => b.Id == id);
+            if (booking != null) _bookings.Remove(booking);
+            await Task.CompletedTask;
+        }
+
+        public async Task<IEnumerable<Booking>> GetBookingsWithRequestsForWeekAsync(DateTime start, DateTime end)
+        {
+            var result = _bookings
+                .Where(b => b.CheckInDate.Date >= start.Date && b.CheckInDate.Date <= end.Date)
+                .ToList();
+            return await Task.FromResult(result);
+        }
+    }
+}
+

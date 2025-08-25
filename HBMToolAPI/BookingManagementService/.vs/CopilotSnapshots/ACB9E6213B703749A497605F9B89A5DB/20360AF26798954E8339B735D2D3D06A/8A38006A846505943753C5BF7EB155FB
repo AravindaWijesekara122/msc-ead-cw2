@@ -1,0 +1,64 @@
+﻿using BusinessLogicLayers;
+using DataAccessLayer.Models;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class SpecialRequestsController : ControllerBase
+    {
+        private readonly ISpecialRequestService _specialRequestService;
+
+        public SpecialRequestsController(ISpecialRequestService specialRequestService)
+        {
+            _specialRequestService = specialRequestService;
+        }
+
+        [HttpGet("booking/{bookingId}")]
+        public IActionResult GetByBookingId(int bookingId)
+        {
+            var requests = _specialRequestService.GetRequestsByBookingId(bookingId);
+            return Ok(requests);
+        }
+        
+        [HttpGet]
+        public IActionResult GetAll()
+        {
+            var requests = _specialRequestService.GetAllRequests();
+            return Ok(requests);
+        }
+
+        [HttpGet("{id}")]
+        public IActionResult GetById(int id)
+        {
+            var request = _specialRequestService.GetRequestById(id);
+            return request != null ? Ok(request) : NotFound();
+        }
+
+        [HttpPut("{id}")]
+        public IActionResult Update(int id, [FromBody] SpecialRequest request)
+        {
+            if (id != request.Id)
+                return BadRequest();
+
+            _specialRequestService.UpdateRequest(request);
+            return NoContent();
+        }
+
+        [HttpPost]
+        public IActionResult Create([FromBody] SpecialRequest request)
+        {
+            _specialRequestService.AddRequest(request);
+            return CreatedAtAction(nameof(GetByBookingId), new { bookingId = request.BookingId }, request);
+        }
+
+        [HttpDelete("{id}")]
+        public IActionResult Delete(int id)
+        {
+            _specialRequestService.DeleteRequest(id);
+            return NoContent();
+        }
+    }
+}
+

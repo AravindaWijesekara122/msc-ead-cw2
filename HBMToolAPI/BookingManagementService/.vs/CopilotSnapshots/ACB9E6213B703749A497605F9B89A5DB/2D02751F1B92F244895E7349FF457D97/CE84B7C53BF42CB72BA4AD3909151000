@@ -1,0 +1,23 @@
+﻿using BusinessLogicLayer.Interfaces;
+using BusinessLogicLayer.Services;
+using Microsoft.AspNetCore.Mvc;
+
+[ApiController]
+[Route("api/reports")]
+public class ReportsController : ControllerBase
+{
+    private readonly IReportService _reportService;
+
+    public ReportsController(IReportService reportService)
+    {
+        _reportService = reportService;
+    }
+
+    [HttpGet("full-weekly-report")]
+    public IActionResult GetFullWeeklyReport([FromQuery] DateTime startDate)
+    {
+        var report = _reportService.GetFullWeeklyReport(startDate);
+        return Ok(report);
+    }
+}
+

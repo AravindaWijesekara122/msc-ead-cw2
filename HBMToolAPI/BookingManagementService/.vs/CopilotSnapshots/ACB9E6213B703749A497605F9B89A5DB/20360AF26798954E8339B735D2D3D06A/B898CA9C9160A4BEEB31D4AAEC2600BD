@@ -1,0 +1,14 @@
+﻿using DataAccessLayer.Models;
+
+namespace DataAccessLayer.IRepository
+{
+    public interface ISpecialRequestRepository
+    {
+        SpecialRequest Add(SpecialRequest request);
+        SpecialRequest Get(int id);
+        IEnumerable<SpecialRequest> GetAll();
+        IEnumerable<SpecialRequest> GetByBookingId(int bookingId);
+        void Update(SpecialRequest request);
+        void Delete(int id);
+    }
+}

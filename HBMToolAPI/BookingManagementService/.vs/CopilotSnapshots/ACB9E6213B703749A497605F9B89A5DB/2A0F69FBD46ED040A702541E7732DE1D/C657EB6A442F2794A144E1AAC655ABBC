@@ -1,0 +1,51 @@
+﻿using DataAccessLayer.Database;
+using DataAccessLayer.IRepository;
+using DataAccessLayer.Models;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace DataAccessLayer.Repository
+{
+    public class SpecialRequestRepository : ISpecialRequestRepository
+    {
+        private readonly List<SpecialRequest> _requests = InMemoryDatabase.Instance.SpecialRequests;
+
+        public async Task<SpecialRequest> AddAsync(SpecialRequest request)
+        {
+            _requests.Add(request);
+            return await Task.FromResult(request);
+        }
+
+        public async Task<SpecialRequest?> GetAsync(int id)
+        {
+            var request = _requests.FirstOrDefault(r => r.Id == id);
+            return await Task.FromResult(request);
+        }
+
+        public async Task<IEnumerable<SpecialRequest>> GetAllAsync()
+        {
+            return await Task.FromResult(_requests);
+        }
+
+        public async Task<IEnumerable<SpecialRequest>> GetByBookingIdAsync(int bookingId)
+        {
+            var result = _requests.Where(r => r.BookingId == bookingId);
+            return await Task.FromResult(result);
+        }
+
+        public async Task UpdateAsync(SpecialRequest request)
+        {
+            var index = _requests.FindIndex(r => r.Id == request.Id);
+            if (index != -1) _requests[index] = request;
+            await Task.CompletedTask;
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var request = _requests.FirstOrDefault(r => r.Id == id);
+            if (request != null) _requests.Remove(request);
+            await Task.CompletedTask;
+        }
+    }
+}

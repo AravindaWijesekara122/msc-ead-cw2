@@ -1,0 +1,43 @@
+﻿using BusinessLogicLayers;
+using DataAccessLayer.IRepository;
+using DataAccessLayer.Models;
+
+namespace BusinessLogicLayer.Services
+{
+    public class SpecialRequestService : ISpecialRequestService
+    {
+        private readonly ISpecialRequestRepository _requestRepository;
+
+        public SpecialRequestService(ISpecialRequestRepository requestRepository)
+        {
+            _requestRepository = requestRepository;
+        }
+        public SpecialRequest? GetRequestById(int requestId)
+        {
+            return _requestRepository.Get(requestId);
+        }
+
+        public List<SpecialRequest> GetRequestsByBookingId(int bookingId)
+        {
+            return _requestRepository.GetByBookingId(bookingId).ToList();
+        }
+
+        public void AddRequest(SpecialRequest request)
+        {
+            _requestRepository.Add(request);
+        }
+
+        public void DeleteRequest(int requestId)
+        {
+            _requestRepository.Delete(requestId);
+        }
+        public void UpdateRequest(SpecialRequest request)
+        {
+            _requestRepository.Update(request);
+        }
+        public List<SpecialRequest> GetAllRequests()
+        {
+            return _requestRepository.GetAll().ToList();
+        }
+    }
+}

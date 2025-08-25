@@ -1,0 +1,36 @@
+﻿using DataAccessLayer.Database;
+using DataAccessLayer.IRepository;
+using DataAccessLayer.Models;
+
+namespace DataAccessLayer.Repository
+{
+    public class SpecialRequestRepository : ISpecialRequestRepository
+    {
+        private readonly List<SpecialRequest> _requests = InMemoryDatabase.Instance.SpecialRequests;
+
+        public SpecialRequest Add(SpecialRequest request)
+        {
+            _requests.Add(request);
+            return request;
+        }
+
+        public SpecialRequest? Get(int id) => _requests.FirstOrDefault(r => r.Id == id);
+
+        public IEnumerable<SpecialRequest> GetAll() => _requests;
+
+        public IEnumerable<SpecialRequest> GetByBookingId(int bookingId) =>
+            _requests.Where(r => r.BookingId == bookingId);
+
+        public void Update(SpecialRequest request)
+        {
+            var index = _requests.FindIndex(r => r.Id == request.Id);
+            if (index != -1) _requests[index] = request;
+        }
+
+        public void Delete(int id)
+        {
+            var request = Get(id);
+            if (request != null) _requests.Remove(request);
+        }
+    }
+}

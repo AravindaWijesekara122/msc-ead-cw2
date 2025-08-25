@@ -1,0 +1,14 @@
+﻿using DataAccessLayer.Models;
+
+namespace BusinessLogicLayers
+{
+    public interface ISpecialRequestService
+    {
+        List<SpecialRequest> GetRequestsByBookingId(int bookingId);
+        SpecialRequest? GetRequestById(int requestId);
+        void AddRequest(SpecialRequest request);
+        void DeleteRequest(int requestId);
+        void UpdateRequest(SpecialRequest request);
+        List<SpecialRequest> GetAllRequests(); 
+    }
+}

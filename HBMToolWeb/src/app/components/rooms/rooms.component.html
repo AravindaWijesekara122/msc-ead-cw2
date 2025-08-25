@@ -1,0 +1,84 @@
+<div class="rooms-container container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">
+      {{ isBookingSpecific ? 'Rooms for Booking #' + bookingId : 'All Rooms Management' }}
+    </h2>
+    <div>
+      <button class="btn btn-info me-2" (click)="navigateToBookingDetails()" *ngIf="isBookingSpecific">
+        <i class="fas fa-arrow-left me-2"></i>Back to Booking #{{ bookingId }}
+      </button>
+      <button class="btn btn-secondary" (click)="navigateToBookings()">
+        <i class="fas fa-list me-2"></i>All Bookings
+      </button>
+    </div>
+  </div>
+
+  <!-- Room Types Information -->
+  <div class="alert alert-info mb-3">
+    <h6 class="alert-heading"><i class="fas fa-info-circle me-2"></i>Available Room Types</h6>
+    <div class="row">
+      <div class="col-md-4">
+        <strong>Single:</strong> 1 guest - $100/night
+      </div>
+      <div class="col-md-4">
+        <strong>Double:</strong> 2 guests - $150/night
+      </div>
+      <div class="col-md-4">
+        <strong>Triple:</strong> 3 guests - $200/night
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <button 
+      class="btn btn-primary" 
+      (click)="addRoom()" 
+      [disabled]="isAddRoomDisabled()"
+      [class.btn-secondary]="isAddRoomDisabled()"
+      [title]="isAddRoomDisabled() ? 'Only one room allowed per booking. Delete existing room to add a new one.' : 'Add New Room'">
+      <i class="fas fa-plus me-2"></i>Add New Room
+    </button>
+    
+    <!-- Disabled message for booking-specific context -->
+    <div *ngIf="isBookingSpecific && hasRoom" class="alert alert-warning mt-2 mb-0">
+      <i class="fas fa-exclamation-triangle me-2"></i>
+      <strong>One Room Per Booking:</strong> This booking already has a room assigned. 
+      Delete the existing room to add a different one.
+    </div>
+  </div>
+
+  <table class="table table-striped table-bordered align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th scope="col">Room Number</th>
+        <th scope="col">Room Type</th>
+        <th scope="col">Capacity</th>
+        <th scope="col">Price Per Night</th>
+        <th scope="col" class="text-center">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let room of rooms">
+        <td>{{ room.id }}</td>
+        <td>{{ room.roomType }}</td>
+        <td>{{ room.capacity }} guests</td>
+        <td>{{ room.pricePerNight | currency }}</td>
+        <td class="text-center">
+          <button class="btn btn-sm btn-warning me-2" (click)="editRoom(room)" title="Edit Room">
+            <i class="fas fa-edit"></i> Edit
+          </button>
+          <button class="btn btn-sm btn-danger" (click)="deleteRoom(room.id)" title="Delete Room">
+            <i class="fas fa-trash"></i> Delete
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="rooms.length === 0">
+        <td colspan="5" class="text-center text-muted py-4">
+          <i class="fas fa-bed fa-2x mb-3"></i>
+          <p class="mb-0">No rooms found.</p>
+          <p class="small">Click "Add Room" to create your first room.</p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

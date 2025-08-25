@@ -1,0 +1,62 @@
+<h2 class="mb-4">{{ pageTitle }}</h2>
+
+<div *ngIf="loading" class="loading text-center my-3">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>
+
+<form [formGroup]="requestForm" (ngSubmit)="onSubmit()" *ngIf="!loading" novalidate>
+  <div class="mb-3">
+    <label for="bookingId" class="form-label">Booking ID:</label>
+    <input 
+      id="bookingId" 
+      formControlName="bookingId" 
+      type="number"
+      class="form-control" 
+      [readonly]="!!bookingId || isEditMode"
+      [ngClass]="{'readonly-field': !!bookingId || isEditMode, 'is-invalid': requestForm.get('bookingId')?.invalid && requestForm.get('bookingId')?.touched}"
+    />
+    <div *ngIf="requestForm.get('bookingId')?.invalid && requestForm.get('bookingId')?.touched" class="invalid-feedback">
+      Booking ID is required.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="requestDate" class="form-label">Request Date:</label>
+    <input 
+      id="requestDate" 
+      formControlName="requestDate" 
+      type="date"
+      class="form-control"
+      [ngClass]="{'is-invalid': requestForm.get('requestDate')?.invalid && requestForm.get('requestDate')?.touched}"
+    />
+    <div *ngIf="requestForm.get('requestDate')?.invalid && requestForm.get('requestDate')?.touched" class="invalid-feedback">
+      Request date is required.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="description" class="form-label">Description:</label>
+    <textarea 
+      id="description" 
+      formControlName="description" 
+      rows="4"
+      placeholder="Enter your special request details..."
+      class="form-control"
+      [ngClass]="{'is-invalid': requestForm.get('description')?.invalid && requestForm.get('description')?.touched}"
+    ></textarea>
+    <div *ngIf="requestForm.get('description')?.invalid && requestForm.get('description')?.touched" class="invalid-feedback">
+      Description is required.
+    </div>
+  </div>
+
+  <div class="form-actions d-flex gap-2">
+    <button type="submit" class="btn btn-primary" [disabled]="requestForm.invalid || loading">
+      {{ submitButtonText }}
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="cancel()" [disabled]="loading">
+      Cancel
+    </button>
+  </div>
+</form>

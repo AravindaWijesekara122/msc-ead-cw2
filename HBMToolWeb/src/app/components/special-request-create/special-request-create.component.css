@@ -1,0 +1,19 @@
+.readonly-field {
+  background-color: #e9ecef; /* Bootstrap’s disabled input background */
+  cursor: not-allowed;
+}
+
+.loading {
+  margin-top: 2rem;
+}
+
+/* Add some spacing for the buttons */
+.form-actions {
+  margin-top: 1.5rem;
+}
+
+/* Optional: improve textarea resize behavior */
+textarea.form-control {
+  resize: vertical;
+  min-height: 100px;
+}

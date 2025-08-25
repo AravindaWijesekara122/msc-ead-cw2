@@ -1,0 +1,39 @@
+﻿using DataAccessLayer.Models;
+using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using System.Reflection.Emit;
+
+namespace BookingManagement.Data.Context;
+
+public class BookingManagementDbContext : DbContext
+{
+    public BookingManagementDbContext(DbContextOptions<BookingManagementDbContext> options) : base(options) { }
+
+    public DbSet<Booking> Bookings { get; set; }
+    public DbSet<Room> Rooms { get; set; }
+    public DbSet<SpecialRequest> SpecialRequests { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        // Booking ↔ Rooms (1-to-many)
+        modelBuilder.Entity<Booking>()
+            .HasMany(b => b.Rooms)
+            .WithOne(r => r.Booking)
+            .HasForeignKey(r => r.BookingId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        // Booking ↔ SpecialRequests (1-to-many)
+        modelBuilder.Entity<Booking>()
+            .HasMany(b => b.SpecialRequests)
+            .WithOne(sr => sr.Booking)
+            .HasForeignKey(sr => sr.BookingId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Room>()
+            .HasIndex(r => r.Id)
+            .IsUnique();
+    }
+
+}

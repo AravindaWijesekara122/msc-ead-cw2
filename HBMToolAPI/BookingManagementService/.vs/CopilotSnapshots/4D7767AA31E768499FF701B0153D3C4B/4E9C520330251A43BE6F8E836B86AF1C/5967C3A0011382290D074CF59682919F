@@ -1,0 +1,56 @@
+﻿using BusinessLogicLayer.Interfaces;
+using DataAccessLayer.Models;
+using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
+
+namespace Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class BookingsController : ControllerBase
+    {
+        private readonly IBookingService _bookingService;
+
+        public BookingsController(IBookingService bookingService)
+        {
+            _bookingService = bookingService;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            var bookings = await _bookingService.GetAllBookingsAsync();
+            return Ok(bookings);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var booking = await _bookingService.GetBookingByIdAsync(id);
+            return booking != null ? Ok(booking) : NotFound();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] Booking booking)
+        {
+            await _bookingService.AddBookingAsync(booking);
+            return CreatedAtAction(nameof(GetById), new { id = booking.Id }, booking);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, [FromBody] Booking booking)
+        {
+            if (id != booking.Id) return BadRequest();
+            await _bookingService.UpdateBookingAsync(booking);
+            return Ok();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            await _bookingService.DeleteBookingAsync(id);
+            return Ok();
+        }
+    }
+}
+

@@ -1,0 +1,16 @@
+﻿using DataAccessLayer.Models;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+namespace BusinessLogicLayer.Interfaces
+{
+    public interface IRoomService
+    {
+        Task<Room> AddRoomAsync(Room room);
+        Task<Room?> GetRoomByIdAsync(int id);
+        Task<List<Room>> GetAllRoomsAsync();
+        Task<List<Room>> GetRoomsByBookingIdAsync(int bookingId);
+        Task UpdateRoomAsync(Room room);
+        Task DeleteRoomAsync(int roomId);
+    }
+}

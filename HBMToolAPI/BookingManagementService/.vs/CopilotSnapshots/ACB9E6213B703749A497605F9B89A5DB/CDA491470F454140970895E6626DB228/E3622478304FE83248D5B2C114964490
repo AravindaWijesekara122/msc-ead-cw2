@@ -1,0 +1,14 @@
+﻿using DataAccessLayer.Models;
+
+namespace BusinessLogicLayer.Interfaces
+{
+    public interface IRoomService
+    {
+        Room AddRoom(Room room);
+        Room? GetRoomById(int id);
+        List<Room> GetAllRooms();
+        List<Room> GetRoomsByBookingId(int bookingId);
+        void UpdateRoom(Room room);
+        void DeleteRoom(int roomId);
+    }
+}

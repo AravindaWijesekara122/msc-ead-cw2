@@ -1,0 +1,37 @@
+﻿using DataAccessLayer.Database;
+using DataAccessLayer.IRepository;
+using DataAccessLayer.Models;
+
+namespace DataAccessLayer.Repository
+{
+    public class RoomRepository : IRoomRepository
+    {
+        private readonly List<Room> _rooms = InMemoryDatabase.Instance.Rooms;
+
+        public Room Add(Room room)
+        {
+            _rooms.Add(room);
+            return room;
+        }
+
+        public Room? Get(int id) => _rooms.FirstOrDefault(r => r.Id == id);
+
+        public IEnumerable<Room> GetAll() => _rooms;
+
+        public IEnumerable<Room> GetByBookingId(int bookingId) =>
+            _rooms.Where(r => r.BookingId == bookingId);
+
+        public void Update(Room room)
+        {
+            var index = _rooms.FindIndex(r => r.Id == room.Id);
+            if (index != -1) _rooms[index] = room;
+        }
+
+        public void Delete(int id)
+        {
+            var room = Get(id);
+            if (room != null) _rooms.Remove(room);
+        }
+    }
+}
+

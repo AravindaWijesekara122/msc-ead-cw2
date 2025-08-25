@@ -1,0 +1,126 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Msc\\EAD\\CW-02-test\\ChatBotService\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E6C4D499-65CD-439A-8747-BF2ECB294431}|PresentationLayer\\PresentationLayer.csproj|c:\\msc\\ead\\cw-02-test\\chatbotservice\\presentationlayer\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E6C4D499-65CD-439A-8747-BF2ECB294431}|PresentationLayer\\PresentationLayer.csproj|solutionrelative:presentationlayer\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E6C4D499-65CD-439A-8747-BF2ECB294431}|PresentationLayer\\PresentationLayer.csproj|c:\\msc\\ead\\cw-02-test\\chatbotservice\\presentationlayer\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{E6C4D499-65CD-439A-8747-BF2ECB294431}|PresentationLayer\\PresentationLayer.csproj|solutionrelative:presentationlayer\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E6C4D499-65CD-439A-8747-BF2ECB294431}|PresentationLayer\\PresentationLayer.csproj|c:\\msc\\ead\\cw-02-test\\chatbotservice\\presentationlayer\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{E6C4D499-65CD-439A-8747-BF2ECB294431}|PresentationLayer\\PresentationLayer.csproj|solutionrelative:presentationlayer\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CC937E20-AE85-4EA9-BA9D-75D2C586F728}|DataAccessLayer\\DataAccessLayer.csproj|c:\\msc\\ead\\cw-02-test\\chatbotservice\\dataaccesslayer\\repository\\bookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CC937E20-AE85-4EA9-BA9D-75D2C586F728}|DataAccessLayer\\DataAccessLayer.csproj|solutionrelative:dataaccesslayer\\repository\\bookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CC937E20-AE85-4EA9-BA9D-75D2C586F728}|DataAccessLayer\\DataAccessLayer.csproj|c:\\msc\\ead\\cw-02-test\\chatbotservice\\dataaccesslayer\\irepository\\ibookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CC937E20-AE85-4EA9-BA9D-75D2C586F728}|DataAccessLayer\\DataAccessLayer.csproj|solutionrelative:dataaccesslayer\\irepository\\ibookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D48790B8-9A80-4F6B-A441-32AEB5FE403B}|BusinessLogicLayer\\BusinessLogicLayer.csproj|c:\\msc\\ead\\cw-02-test\\chatbotservice\\businesslogiclayer\\services\\chatbotservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D48790B8-9A80-4F6B-A441-32AEB5FE403B}|BusinessLogicLayer\\BusinessLogicLayer.csproj|solutionrelative:businesslogiclayer\\services\\chatbotservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Msc\\EAD\\CW-02-test\\ChatBotService\\PresentationLayer\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "PresentationLayer\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Msc\\EAD\\CW-02-test\\ChatBotService\\PresentationLayer\\Properties\\launchSettings.json",
+              "RelativeToolTip": "PresentationLayer\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-08-23T08:46:19.885Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "BookingRepository.cs",
+              "DocumentMoniker": "C:\\Msc\\EAD\\CW-02-test\\ChatBotService\\DataAccessLayer\\Repository\\BookingRepository.cs",
+              "RelativeDocumentMoniker": "DataAccessLayer\\Repository\\BookingRepository.cs",
+              "ToolTip": "C:\\Msc\\EAD\\CW-02-test\\ChatBotService\\DataAccessLayer\\Repository\\BookingRepository.cs",
+              "RelativeToolTip": "DataAccessLayer\\Repository\\BookingRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T08:44:59.943Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "IBookingRepository.cs",
+              "DocumentMoniker": "C:\\Msc\\EAD\\CW-02-test\\ChatBotService\\DataAccessLayer\\IRepository\\IBookingRepository.cs",
+              "RelativeDocumentMoniker": "DataAccessLayer\\IRepository\\IBookingRepository.cs",
+              "ToolTip": "C:\\Msc\\EAD\\CW-02-test\\ChatBotService\\DataAccessLayer\\IRepository\\IBookingRepository.cs",
+              "RelativeToolTip": "DataAccessLayer\\IRepository\\IBookingRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T08:44:03.963Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ChatbotService.cs",
+              "DocumentMoniker": "C:\\Msc\\EAD\\CW-02-test\\ChatBotService\\BusinessLogicLayer\\Services\\ChatbotService.cs",
+              "RelativeDocumentMoniker": "BusinessLogicLayer\\Services\\ChatbotService.cs",
+              "ToolTip": "C:\\Msc\\EAD\\CW-02-test\\ChatBotService\\BusinessLogicLayer\\Services\\ChatbotService.cs",
+              "RelativeToolTip": "BusinessLogicLayer\\Services\\ChatbotService.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAkwDwAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T08:38:41.178Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Msc\\EAD\\CW-02-test\\ChatBotService\\PresentationLayer\\appsettings.json",
+              "RelativeDocumentMoniker": "PresentationLayer\\appsettings.json",
+              "ToolTip": "C:\\Msc\\EAD\\CW-02-test\\ChatBotService\\PresentationLayer\\appsettings.json",
+              "RelativeToolTip": "PresentationLayer\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-08-23T08:38:04.455Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Msc\\EAD\\CW-02-test\\ChatBotService\\PresentationLayer\\Program.cs",
+              "RelativeDocumentMoniker": "PresentationLayer\\Program.cs",
+              "ToolTip": "C:\\Msc\\EAD\\CW-02-test\\ChatBotService\\PresentationLayer\\Program.cs",
+              "RelativeToolTip": "PresentationLayer\\Program.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAAACsAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T08:37:01.396Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+<div class="weekly-report-container container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary mb-0">📊 Weekly Booking Report</h2>
+    <button class="btn btn-secondary" (click)="navigateToBookings()">
+      <i class="fas fa-list me-2"></i>All Bookings
+    </button>
+  </div>
+
+  <!-- Week Start Input -->
+  <div class="row mb-4 justify-content-center">
+    <div class="col-md-6">
+      <label for="weekStart" class="form-label fw-semibold">Select Week Start Date</label>
+      <input
+        type="date"
+        id="weekStart"
+        [(ngModel)]="weekStart"
+        class="form-control border-primary"
+      />
+    </div>
+    <div class="col-auto d-flex align-items-end">
+      <button (click)="loadReport()" class="btn btn-outline-primary">
+        Load Report
+      </button>
+    </div>
+  </div>
+
+  <!-- Weekly Bookings Table -->
+  <div class="card shadow-sm mb-5">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">🛎️ Bookings</h5>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-hover table-bordered mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Booking ID</th>
+            <th>Customer Name</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Room IDs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let booking of weeklyBookings">
+            <td>{{ booking.bookingId }}</td>
+            <td>{{ booking.userName }}</td>
+            <td>{{ booking.checkInDate | date:'mediumDate' }}</td>
+            <td>{{ booking.checkOutDate | date:'mediumDate' }}</td>
+            <td>
+              <span *ngIf="booking.roomIds.length > 0; else noRooms">
+                {{ booking.roomIds.join(', ') }}
+              </span>
+              <ng-template #noRooms>
+                <span class="text-muted">No rooms assigned</span>
+              </ng-template>
+            </td>
+          </tr>
+          <tr *ngIf="weeklyBookings.length === 0">
+            <td colspan="5" class="text-center text-muted">No bookings found for this week.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Daily Special Requests -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-info text-white">
+      <h5 class="mb-0">📝 Daily Special Requests</h5>
+    </div>
+    <div class="card-body">
+      <div *ngFor="let daily of validDailySpecialRequests" class="mb-4">
+        <h6 class="text-primary border-bottom pb-1 mb-2">
+          <i class="fas fa-calendar me-2"></i>
+          {{ formatRequestDate(daily.requestDate) }}
+        </h6>
+        <table class="table table-sm table-striped">
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let request of daily.specialRequests">
+              <td>
+                <span class="badge bg-primary">#{{ request.bookingId }}</span>
+              </td>
+              <td>{{ request.description }}</td>
+            </tr>
+            <tr *ngIf="daily.specialRequests.length === 0">
+              <td colspan="2" class="text-muted text-center">No requests for this date.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="validDailySpecialRequests.length === 0" class="text-muted text-center py-3">
+        <i class="fas fa-info-circle me-2"></i>
+        No special requests found for this week.
+      </div>
+    </div>
+  </div>
+</div>

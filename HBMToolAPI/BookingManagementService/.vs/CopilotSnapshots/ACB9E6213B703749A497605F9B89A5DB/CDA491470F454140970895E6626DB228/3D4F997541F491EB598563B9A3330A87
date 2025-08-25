@@ -1,0 +1,15 @@
+﻿using DataAccessLayer.Models;
+
+namespace DataAccessLayer.IRepository
+{
+    public interface IRoomRepository
+    {
+        Room Add(Room room);
+        Room? Get(int id);
+        IEnumerable<Room> GetAll();
+        IEnumerable<Room> GetByBookingId(int bookingId);
+        void Update(Room room);
+        void Delete(int id);
+    }
+}
+

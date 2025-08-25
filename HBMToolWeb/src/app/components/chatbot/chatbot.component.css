@@ -1,0 +1,17 @@
+.chat-container {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-box {
+  flex-grow: 1;
+  overflow-y: auto;
+  max-height: 65vh;
+  padding-right: 10px;
+}
+
+.chat-input {
+  border-top: 1px solid #ddd;
+}
+

@@ -1,0 +1,62 @@
+﻿using BusinessLogicLayer.DTOs.ReportDTOs;
+using BusinessLogicLayer.Interfaces;
+using DataAccessLayer.IRepository;
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace BusinessLogicLayer.Services
+{
+    public class ReportService : IReportService
+    {
+        private readonly IBookingRepository _bookingRepository;
+
+        public ReportService(IBookingRepository bookingRepository)
+        {
+            _bookingRepository = bookingRepository;
+        }
+
+        public async Task<WeeklyReportDto> GetFullWeeklyReportAsync(DateTime startDate)
+        {
+            var endDate = startDate.AddDays(6);
+            var bookings = await _bookingRepository.GetBookingsWithRequestsForWeekAsync(startDate, endDate);
+
+            var bookingDetails = bookings.Select(b => new BookingDetailDto
+            {
+                BookingId = b.Id,
+                UserName = b.UserName,
+                CheckInDate = b.CheckInDate,
+                CheckOutDate = b.CheckOutDate,
+                RoomIds = b.Rooms.Select(r => r.Id).ToList()
+            }).ToList();
+
+            // Group special requests by their specific request date (not duplicated)
+            var specialRequests = bookings
+                .SelectMany(b => b.SpecialRequests.Select(sr => new
+                {
+                    sr.RequestDate,
+                    BookingId = b.Id,
+                    sr.Description
+                }))
+                .Where(x => x.RequestDate >= startDate && x.RequestDate <= endDate)
+                .GroupBy(x => x.RequestDate)
+                .Select(g => new DailySpecialRequestDto
+                {
+                    RequestDate = g.Key,
+                    SpecialRequests = g.Select(x => new SpecialRequestDetailDto
+                    {
+                        BookingId = x.BookingId,
+                        Description = x.Description
+                    }).ToList()
+                })
+                .OrderBy(x => x.RequestDate)
+                .ToList();
+
+            return new WeeklyReportDto
+            {
+                WeeklyBookings = bookingDetails,
+                DailySpecialRequests = specialRequests
+            };
+        }
+    }
+}

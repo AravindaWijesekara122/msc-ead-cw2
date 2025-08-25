@@ -1,0 +1,16 @@
+﻿using System;
+
+namespace DataAccessLayer.Models
+{
+    public class Booking
+    {
+        public int Id { get; set; }
+        public string UserName { get; set; } = string.Empty;
+        public DateTime CheckInDate { get; set; }
+        public DateTime CheckOutDate { get; set; }
+        public bool IsRecurring { get; set; }
+
+        public List<Room> Rooms { get; set; } = new();
+        public List<SpecialRequest> SpecialRequests { get; set; } = new();
+    }
+}
